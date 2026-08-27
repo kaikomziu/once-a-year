@@ -21,11 +21,13 @@
   function loadState() {
     try {
       var raw = localStorage.getItem(KEY);
-      if (!raw) return { opens: [] };
+      if (!raw) return { opens: [], noteHistory: [] };
       var s = JSON.parse(raw);
       if (!Array.isArray(s.opens)) s.opens = [];
+      if (!Array.isArray(s.noteHistory)) s.noteHistory = [];
+      if (!s.note || typeof s.note.text !== "string") s.note = null;
       return s;
-    } catch (e) { return { opens: [] }; }
+    } catch (e) { return { opens: [], noteHistory: [] }; }
   }
   function saveState(s) {
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
@@ -36,6 +38,10 @@
     var d = new Date(ts);
     return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " +
            pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function fmtDay(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
   }
 
   function renderFooter() {
@@ -90,10 +96,55 @@
     cdTimer = setInterval(tick, 1000);
   }
 
+  // ---- 自分への手紙の入力欄 ----
+  function wireCompose(state) {
+    var form = document.getElementById("note-form");
+    var input = document.getElementById("note-input");
+    var count = document.getElementById("note-count");
+    var done = document.getElementById("note-done");
+    var max = parseInt(input.getAttribute("maxlength"), 10) || 500;
+
+    function paintCount() { count.textContent = input.value.length + " / " + max; }
+    input.value = "";
+    paintCount();
+    input.addEventListener("input", paintCount);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text) { input.focus(); return; }
+      var entry = { at: Date.now(), text: text };
+      state.note = entry;
+      state.noteHistory.push(entry);
+      saveState(state);
+      document.getElementById("visit-count").textContent =
+        "あなたはこの扉を " + state.opens.length + " 回開け、" +
+        state.noteHistory.length + " 通の手紙を残しました。";
+      form.hidden = true;
+      done.textContent = "封をしました。次にこの扉を開けたとき、いちばん最初にこの言葉が待っています。";
+      done.hidden = false;
+      if (window.FX) window.FX.burst();
+    });
+  }
+
   // ---- 開門後 ----
-  function renderReveal(state) {
+  function renderReveal(state, prevNote) {
     var year = new Date().getFullYear();
     var letter = window.pickLetterForYear(year);
+
+    var pn = document.getElementById("prev-note");
+    if (prevNote && prevNote.text) {
+      document.getElementById("prev-note-text").textContent = prevNote.text;
+      document.getElementById("prev-note-date").textContent =
+        fmtDay(prevNote.at) + " に、あなたが残した言葉";
+      pn.hidden = false;
+    } else {
+      pn.hidden = true;
+    }
+
+    document.getElementById("note-form").hidden = false;
+    document.getElementById("note-done").hidden = true;
+    wireCompose(state);
 
     document.getElementById("year-badge").textContent = year + " の封書";
     document.getElementById("reveal-title").textContent = letter.title;
@@ -110,8 +161,9 @@
     });
 
     var n = state.opens.length;
+    var notes = state.noteHistory.length;
     document.getElementById("visit-count").textContent =
-      "あなたはこの扉を " + n + " 回開けました。";
+      "あなたはこの扉を " + n + " 回開け、" + notes + " 通の手紙を残しました。";
 
     var ul = document.getElementById("visit-history");
     ul.innerHTML = "";
@@ -143,10 +195,12 @@
     }, 850);
 
     setTimeout(function () {
+      var prevNote = state.note;   // 前回の自分からの手紙(あれば)
+      state.note = null;           // 受け取ったので消印
       state.opens.push(Date.now());
       state.lastOpen = Date.now();
       saveState(state);
-      renderReveal(state);
+      renderReveal(state, prevNote);
     }, 1700);
   }
 
@@ -171,6 +225,13 @@
     setTimeout(function () {
       if (last && Date.now() < unlockAt) {
         document.getElementById("locked-last").textContent = fmtDate(last);
+        var ln = document.getElementById("locked-note");
+        if (state.note && state.note.text) {
+          document.getElementById("locked-note-text").textContent = state.note.text;
+          ln.hidden = false;
+        } else {
+          ln.hidden = true;
+        }
         show("locked");
         startCountdown(unlockAt);
       } else {

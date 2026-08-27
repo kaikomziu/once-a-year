@@ -322,6 +322,60 @@ body {
 
 .sig { color: var(--muted); letter-spacing: .22em; margin-top: 28px; font-size: .85rem; }
 
+/* ---------- 自分への手紙 ---------- */
+.selfnote {
+  max-width: 30em;
+  margin: 26px auto 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255,255,255,.02);
+  text-align: left;
+  animation: viewIn .9s cubic-bezier(.2,.7,.2,1) both;
+}
+.selfnote--from { border-color: rgba(255,230,168,.4); box-shadow: 0 0 30px rgba(240,205,119,.12); }
+.selfnote--kept { border-color: var(--line-cold); box-shadow: 0 0 26px rgba(134,201,255,.1); margin-top: 30px; }
+.selfnote__label {
+  font-size: .78rem; letter-spacing: .16em; color: var(--gold);
+  margin-bottom: 8px;
+}
+.selfnote--kept .selfnote__label { color: var(--cold); }
+.selfnote__text {
+  color: var(--ink); font-size: 1rem; line-height: 1.9;
+  white-space: pre-wrap; word-break: break-word;
+}
+.selfnote__date { margin-top: 8px; font-size: .74rem; color: var(--muted); letter-spacing: .06em; }
+
+.compose {
+  max-width: 30em; margin: 20px auto 0; text-align: left;
+  animation: viewIn .9s cubic-bezier(.2,.7,.2,1) both;
+}
+.compose__label {
+  display: block; font-size: .82rem; letter-spacing: .14em;
+  color: var(--muted); margin-bottom: 8px;
+}
+.compose__input {
+  width: 100%; resize: vertical; min-height: 92px;
+  font-family: inherit; font-size: .98rem; line-height: 1.8;
+  color: var(--ink); background: rgba(255,255,255,.03);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.compose__input:focus { border-color: var(--gold); box-shadow: 0 0 22px rgba(240,205,119,.2); }
+.compose__row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.compose__count { font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.compose__hint { font-size: .74rem; color: var(--muted); margin-top: 10px; line-height: 1.7; }
+.compose__done {
+  max-width: 30em; margin: 20px auto 0;
+  color: var(--gold); letter-spacing: .1em; font-size: .95rem;
+  animation: viewIn .9s ease both;
+}
+.btn--sm {
+  font-size: .86rem; letter-spacing: .12em;
+  padding: 10px 24px; animation: none;
+}
+
 .ledger { margin: 32px auto 0; padding-top: 20px; border-top: 1px solid var(--line); max-width: 24em; }
 .ledger__count { color: var(--gold); margin-bottom: 10px; }
 .ledger__list { list-style: none; color: var(--muted); font-size: .85rem; }

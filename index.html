@@ -42,6 +42,11 @@
       <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><small>秒</small></div>
     </div>
     <p class="hint">この時間が 0 になったとき、扉はふたたび開きます。<br>ブックマークして、一年後にまた来てください。</p>
+    <div id="locked-note" class="selfnote selfnote--kept" hidden>
+      <p class="selfnote__label">扉の前に置いていった、あなたの言葉</p>
+      <blockquote id="locked-note-text" class="selfnote__text"></blockquote>
+      <p class="selfnote__date">扉が開いたら、また読めます。</p>
+    </div>
   </section>
 
   <!-- 開門できる -->
@@ -70,6 +75,25 @@
     <p class="year-badge" id="year-badge"></p>
     <h1 class="title title--reveal" id="reveal-title"></h1>
     <blockquote class="message" id="reveal-message"></blockquote>
+
+    <div id="prev-note" class="selfnote selfnote--from" hidden>
+      <p class="selfnote__label">一年前の、あなたから</p>
+      <blockquote id="prev-note-text" class="selfnote__text"></blockquote>
+      <p id="prev-note-date" class="selfnote__date"></p>
+    </div>
+
+    <form id="note-form" class="compose">
+      <label for="note-input" class="compose__label">次にこの扉を開けるあなたへ</label>
+      <textarea id="note-input" class="compose__input" rows="4" maxlength="500"
+        placeholder="一年後の自分に、ひとことだけ。"></textarea>
+      <div class="compose__row">
+        <span id="note-count" class="compose__count">0 / 500</span>
+        <button type="submit" class="btn btn--sm">封をする</button>
+      </div>
+      <p class="compose__hint">保存すると、次にこの扉を訪れたときに読み返せます（この端末にのみ保存）。</p>
+    </form>
+    <p id="note-done" class="compose__done" hidden></p>
+
     <div class="ledger">
       <p id="visit-count" class="ledger__count"></p>
       <ul id="visit-history" class="ledger__list"></ul>
