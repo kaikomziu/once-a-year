@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="一年に一度だけ開く扉。開けたら、次に読めるのは365日後。">
+<title>ONCE A YEAR ── 一年に一度だけ</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stars"></div>
+
+<main id="app">
+  <!-- 読み込み中 -->
+  <section id="view-loading" class="view is-active">
+    <div class="spinner"></div>
+  </section>
+
+  <!-- 封印中(365日以内に開いた) -->
+  <section id="view-locked" class="view">
+    <div class="door door--sealed">
+      <div class="door__seal">封</div>
+    </div>
+    <h1 class="title">扉は閉ざされています</h1>
+    <p class="lead">この扉は、一年に一度しか開きません。<br>あなたが前回この場所を訪れたのは──</p>
+    <p id="locked-last" class="stamp"></p>
+    <div class="countdown">
+      <div class="cd-unit"><span id="cd-days">--</span><small>日</small></div>
+      <div class="cd-unit"><span id="cd-hours">--</span><small>時間</small></div>
+      <div class="cd-unit"><span id="cd-mins">--</span><small>分</small></div>
+      <div class="cd-unit"><span id="cd-secs">--</span><small>秒</small></div>
+    </div>
+    <p class="hint">この時間が 0 になったとき、扉はふたたび開きます。<br>ブックマークして、一年後にまた来てください。</p>
+  </section>
+
+  <!-- 開門できる -->
+  <section id="view-available" class="view">
+    <div class="door door--closed" id="door-openable">
+      <div class="door__handle"></div>
+    </div>
+    <h1 class="title">扉が開いています</h1>
+    <p class="lead">
+      いま、この扉を開けることができます。<br>
+      ただし一度開ければ、次にここを読めるのは <strong>365日後</strong>。<br>
+      準備ができたら、扉に触れてください。
+    </p>
+    <button id="btn-open" class="btn">扉を開ける</button>
+    <p class="hint">急がなくていい。タブを閉じても、扉は開いたまま待っています。</p>
+  </section>
+
+  <!-- 開門後の中身 -->
+  <section id="view-revealed" class="view">
+    <p class="year-badge" id="year-badge"></p>
+    <h1 class="title" id="reveal-title"></h1>
+    <blockquote class="message" id="reveal-message"></blockquote>
+    <div class="ledger">
+      <p id="visit-count" class="ledger__count"></p>
+      <ul id="visit-history" class="ledger__list"></ul>
+    </div>
+    <p class="hint">読み終えたら、そっと閉じてください。<br>扉はもう封じられました。次に開くのは一年後です。</p>
+    <p class="sig">── ONCE A YEAR</p>
+  </section>
+</main>
+
+<footer id="foot">
+  <span id="foot-version"></span>
+  <a href="https://github.com/kaikomziu/once-a-year" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<script src="js/version.js"></script>
+<script src="js/messages.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
