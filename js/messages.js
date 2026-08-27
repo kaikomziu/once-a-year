@@ -43,12 +43,21 @@ window.ONCE_A_YEAR_LETTERS = [
   }
 ];
 
-// 年から封書インデックスを決める(擬似ランダムだが年で固定)
+// 年から封書を決める。
+// 固定シードで封書の並びを一度だけシャッフルし、year を封書数で割った余りで引く。
+// → 封書の数だけ連続する年は、必ず全種が1回ずつ(重複なし)。以降はその周期で一巡。
+// 同じ年に開いた人は全員が同じ封書を読む。
 window.pickLetterForYear = function (year) {
   const letters = window.ONCE_A_YEAR_LETTERS;
-  let h = year >>> 0;
-  h = Math.imul(h ^ (h >>> 16), 0x45d9f3b);
-  h = Math.imul(h ^ (h >>> 16), 0x45d9f3b);
-  h = (h ^ (h >>> 16)) >>> 0;
-  return letters[h % letters.length];
+  const n = letters.length;
+  const order = [];
+  for (let i = 0; i < n; i++) order.push(i);
+  let seed = 20260101;
+  for (let i = n - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
+    const j = seed % (i + 1);
+    const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+  }
+  const idx = ((Math.floor(year) % n) + n) % n;
+  return letters[order[idx]];
 };
